@@ -1,0 +1,7 @@
+band_order,distance_band,delivered_orders,avg_distance_km,avg_delivery_days,late_rate_pct,avg_review_score
+1,Under 100 km,17886,40.0,6.51,4.45,4.27
+2,100 to 299 km,13363,200.0,9.99,5.19,4.25
+3,300 to 599 km,31489,430.0,12.63,6.76,4.133
+4,600 to 999 km,17903,785.0,14.71,7.09,4.122
+5,"1,000 to 1,999 km",9736,1403.0,17.96,9.51,4.053
+6,"2,000 km or more",5616,2316.0,21.16,12.02,3.978

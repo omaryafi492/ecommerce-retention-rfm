@@ -1,0 +1,5 @@
+late_definition,delivery_status,reviewed_orders,avg_review_score,pct_1_or_2_stars,pct_5_stars,gap_vs_on_time
+Calendar day (primary),On time,89443,4.29,9.27,62.27,0.0
+Calendar day (primary),Late,6381,2.27,62.42,16.53,-2.02
+Timestamp (sensitivity),On time,88163,4.294,9.22,62.44,0.0
+Timestamp (sensitivity),Late,7661,2.565,54.07,22.23,-1.729

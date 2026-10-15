@@ -1,0 +1,3 @@
+seller_handover,delivered_orders,pct_of_orders,late_rate_pct,late_orders,pct_of_late_orders,avg_review_score
+Seller met handover deadline,87758,90.97,5.38,4719,72.23,4.201
+Seller missed handover deadline,8711,9.03,20.82,1814,27.77,3.701

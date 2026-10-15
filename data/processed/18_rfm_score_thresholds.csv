@@ -1,0 +1,13 @@
+dimension,score,customers,min_value,max_value,avg_value
+Frequency (orders),1,90549,1.0,1.0,1.0
+Frequency (orders),2,2801,2.0,15.0,2.11
+Monetary (BRL),1,18670,9.59,55.24,39.68
+Monetary (BRL),2,18670,55.24,87.34,70.49
+Monetary (BRL),3,18670,87.35,132.64,108.48
+Monetary (BRL),4,18670,132.64,208.54,165.14
+Monetary (BRL),5,18670,208.54,13664.08,442.05
+Recency (days),1,18670,383.0,714.0,473.8
+Recency (days),2,18670,269.0,383.0,316.4
+Recency (days),3,18670,178.0,269.0,220.4
+Recency (days),4,18670,93.0,178.0,135.9
+Recency (days),5,18670,1.0,93.0,46.0

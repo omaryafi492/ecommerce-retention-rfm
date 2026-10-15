@@ -1,0 +1,10 @@
+delay_band_order,delay_band,is_late
+1,More than 20 days early,0
+2,11 to 20 days early,0
+3,6 to 10 days early,0
+4,1 to 5 days early,0
+5,On estimated date,0
+6,1 to 3 days late,1
+7,4 to 7 days late,1
+8,8 to 14 days late,1
+9,More than 14 days late,1

@@ -1,0 +1,41 @@
+query_file,question,rows,output_file
+sql/analysis/01_table_row_counts.sql,"Did every source row load into staging, and how many rows does each modelled table hold?",19,data/processed/01_table_row_counts.csv
+sql/analysis/02_order_status_breakdown.sql,How are all orders distributed across order statuses?,8,data/processed/02_order_status_breakdown.csv
+sql/analysis/03_data_quality_checks.sql,"How large is each known data quality issue in the raw files, and how is it handled?",13,data/processed/03_data_quality_checks.csv
+sql/analysis/04_monthly_kpis.sql,"How did orders, GMV, average order value and active customers develop month by month?",20,data/processed/04_monthly_kpis.csv
+sql/analysis/05_monthly_growth.sql,What was the month-over-month and year-over-year growth in delivered orders and GMV?,20,data/processed/05_monthly_growth.csv
+sql/analysis/06_year_to_date_comparison.sql,How did January to August 2018 compare with January to August 2017?,2,data/processed/06_year_to_date_comparison.csv
+sql/analysis/07_orders_by_weekday_hour.sql,On which weekdays and at what hours do customers place their orders?,168,data/processed/07_orders_by_weekday_hour.csv
+sql/analysis/08_customer_order_frequency.sql,How many delivered orders does each customer place over the whole period?,4,data/processed/08_customer_order_frequency.csv
+sql/analysis/09_repeat_purchase_rate.sql,"What share of customers buy more than once, and how much revenue do repeat buyers generate?",1,data/processed/09_repeat_purchase_rate.csv
+sql/analysis/10_time_to_second_order.sql,How long do repeat customers take to place their second delivered order?,7,data/processed/10_time_to_second_order.csv
+sql/analysis/11_time_to_second_order_summary.sql,"What is the typical gap between first and second order, with and without same-day repeat orders?",2,data/processed/11_time_to_second_order_summary.csv
+sql/analysis/12_cohort_sizes.sql,"How many new customers did each monthly cohort bring in, and what did they spend on their first order?",20,data/processed/12_cohort_sizes.csv
+sql/analysis/13_cohort_retention_matrix.sql,What share of each monthly cohort buys again in each month after its first order?,210,data/processed/13_cohort_retention_matrix.csv
+sql/analysis/14_average_retention_curve.sql,"On average, what share of a cohort is active again N months after its first order?",12,data/processed/14_average_retention_curve.csv
+sql/analysis/15_new_vs_returning_monthly.sql,"Each month, how many active customers were new versus returning, and what share of GMV came from returning customers?",20,data/processed/15_new_vs_returning_monthly.csv
+sql/analysis/16_repurchase_by_first_order_delivery.sql,Are customers whose first order arrived late less likely to buy again?,2,data/processed/16_repurchase_by_first_order_delivery.csv
+sql/analysis/17_repurchase_by_first_review_score.sql,Does the review score a customer gave on the first order predict whether they buy again?,6,data/processed/17_repurchase_by_first_review_score.csv
+sql/analysis/18_rfm_score_thresholds.sql,"What recency, frequency and spend ranges does each RFM score cover?",12,data/processed/18_rfm_score_thresholds.csv
+sql/analysis/19_rfm_segment_summary.sql,"How large is each RFM segment, how does it behave, and how much revenue does it represent?",6,data/processed/19_rfm_segment_summary.csv
+sql/analysis/20_rfm_recency_monetary_grid.sql,How are single-order customers spread across recency and monetary scores?,25,data/processed/20_rfm_recency_monetary_grid.csv
+sql/analysis/21_rfm_segment_by_state.sql,How does the segment mix differ across the ten largest customer states?,60,data/processed/21_rfm_segment_by_state.csv
+sql/analysis/22_rfm_segment_top_categories.sql,Which product categories generate the most revenue within each RFM segment?,30,data/processed/22_rfm_segment_top_categories.csv
+sql/analysis/23_delivery_overview.sql,How fast and how reliable is delivery overall?,1,data/processed/23_delivery_overview.csv
+sql/analysis/24_delay_distribution_and_reviews.sql,"How are delivered orders distributed by days early or late against the estimate, and how does each band review?",9,data/processed/24_delay_distribution_and_reviews.csv
+sql/analysis/25_delivery_by_month.sql,"How did the late-delivery rate, delivery time and review score change month by month?",20,data/processed/25_delivery_by_month.csv
+sql/analysis/26_delivery_by_state.sql,Which customer states have the slowest and least reliable deliveries?,27,data/processed/26_delivery_by_state.csv
+sql/analysis/27_review_score_late_vs_on_time.sql,How much lower do customers rate late deliveries than on-time deliveries?,4,data/processed/27_review_score_late_vs_on_time.csv
+sql/analysis/28_delivery_time_quartiles_reviews.sql,Do longer delivery times lower review scores even when the order arrives on time?,4,data/processed/28_delivery_time_quartiles_reviews.csv
+sql/analysis/29_distance_vs_delivery.sql,How does the distance between seller and customer relate to delivery time and lateness?,6,data/processed/29_distance_vs_delivery.csv
+sql/analysis/30_seller_handover_vs_late.sql,Are late deliveries linked to sellers missing the carrier handover deadline?,2,data/processed/30_seller_handover_vs_late.csv
+sql/analysis/31_seller_late_concentration.sql,Do a small number of sellers account for a large share of late deliveries?,5,data/processed/31_seller_late_concentration.csv
+sql/analysis/32_category_performance.sql,"Which product categories drive revenue, and how do they score on delivery and satisfaction?",74,data/processed/32_category_performance.csv
+sql/analysis/33_top_categories_by_quarter.sql,Which three categories led revenue in each full quarter?,18,data/processed/33_top_categories_by_quarter.csv
+sql/analysis/34_seller_revenue_deciles.sql,How concentrated is revenue among sellers?,10,data/processed/34_seller_revenue_deciles.csv
+sql/analysis/35_top_seller_scorecard.sql,How do the 20 highest-revenue sellers perform on delivery and reviews?,20,data/processed/35_top_seller_scorecard.csv
+sql/analysis/36_payment_mix.sql,"Which payment methods do customers use, and how much value does each carry?",4,data/processed/36_payment_mix.csv
+sql/analysis/37_installments_vs_order_value.sql,How does the number of credit card installments relate to order value?,5,data/processed/37_installments_vs_order_value.csv
+sql/analysis/38_state_summary.sql,"How do customer states compare on customers, revenue, order value, freight, repeat rate and delivery?",27,data/processed/38_state_summary.csv
+sql/analysis/39_headline_kpis.sql,What are the headline KPIs for the whole dataset?,1,data/processed/39_headline_kpis.csv
+sql/analysis/40_rfm_score_validation.sql,"Do the stored RFM scores match a fresh NTILE scoring of delivered orders, and is every customer in exactly one segment?",1,data/processed/40_rfm_score_validation.csv

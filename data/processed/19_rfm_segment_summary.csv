@@ -1,0 +1,7 @@
+segment_order,segment,customers,pct_of_customers,avg_recency_days,avg_orders,avg_monetary,total_monetary,pct_of_revenue
+1,Loyal Repeat Buyers,1809,1.94,132.0,2.13,315.97,571594.51,3.71
+2,At-Risk Repeat Buyers,992,1.06,382.0,2.08,294.95,292592.95,1.9
+3,Recent High Spenders,14414,15.44,92.0,1.0,302.13,4354856.71,28.24
+4,Recent Low Spenders,21725,23.27,90.0,1.0,72.89,1583547.31,10.27
+5,Lapsed High Spenders,20687,22.16,336.0,1.0,298.36,6172156.83,40.03
+6,Lapsed Low Spenders,33723,36.13,338.0,1.0,72.46,2443646.52,15.85

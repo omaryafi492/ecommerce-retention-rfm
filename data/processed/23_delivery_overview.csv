@@ -1,0 +1,2 @@
+delivered_orders,late_orders,late_rate_pct,late_rate_timestamp_pct,avg_delivery_days,median_delivery_days,avg_estimated_days,avg_days_early_when_on_time,avg_days_late_when_late
+96470,6534,6.77,8.11,12.56,10.22,24.37,13.51,10.62

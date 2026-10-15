@@ -1,0 +1,6 @@
+installments_band,orders,pct_of_credit_card_orders,avg_order_value,median_order_value
+1,24641,33.17,101.12,72.07
+2 to 3,22157,29.82,135.4,111.82
+4 to 6,15736,21.18,181.82,128.2
+7 to 9,6297,8.48,267.58,180.44
+10 or more,5466,7.36,410.7,237.59

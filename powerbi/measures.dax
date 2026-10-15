@@ -1,0 +1,212 @@
+// DAX measures for the Olist Customer Retention report.
+// Create an empty table named "Measures" (Home > Enter data, then hide its single column)
+// and add each measure below to it with New measure. Table and column names match the
+// CSV files in powerbi/data/. Definitions match the SQL in sql/analysis/:
+//   delivered order = is_delivered = 1
+//   late            = delivered on a later calendar day than the estimated date (delivered_late = 1)
+//   GMV             = item price plus freight of delivered orders
+
+
+// ---------------------------------------------------------------------------
+// Orders and revenue
+// ---------------------------------------------------------------------------
+
+// All orders in the current filter context, any status
+Total Orders =
+COUNTROWS ( fact_orders )
+
+// Orders with status delivered and a recorded delivery date
+Delivered Orders =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[is_delivered] = 1 )
+
+// Gross merchandise value: item price plus freight of delivered orders (BRL)
+GMV =
+CALCULATE ( SUM ( fact_orders[order_value] ), fact_orders[is_delivered] = 1 )
+
+// Average order value of delivered orders (BRL)
+AOV =
+DIVIDE ( [GMV], [Delivered Orders] )
+
+// Share of orders that were canceled or unavailable
+Canceled Order Rate =
+DIVIDE (
+    CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[order_status] IN { "canceled", "unavailable" } ),
+    [Total Orders]
+)
+
+// GMV of the previous month, for month-over-month comparison (dim_date must be marked as a date table)
+GMV Previous Month =
+CALCULATE ( [GMV], DATEADD ( dim_date[date_key], -1, MONTH ) )
+
+// Month-over-month GMV growth
+GMV MoM % =
+DIVIDE ( [GMV] - [GMV Previous Month], [GMV Previous Month] )
+
+// Freight as a share of GMV
+Freight Share of GMV =
+DIVIDE (
+    CALCULATE ( SUM ( fact_orders[freight_value] ), fact_orders[is_delivered] = 1 ),
+    [GMV]
+)
+
+
+// ---------------------------------------------------------------------------
+// Customers
+// ---------------------------------------------------------------------------
+
+// Distinct customers (customer_unique_id) with at least one delivered order in context
+Active Customers =
+CALCULATE ( DISTINCTCOUNT ( fact_orders[customer_unique_id] ), fact_orders[is_delivered] = 1 )
+
+// Customers whose first delivered order falls in the current filter context
+New Customers =
+CALCULATE (
+    DISTINCTCOUNT ( fact_orders[customer_unique_id] ),
+    fact_orders[is_delivered] = 1,
+    fact_orders[delivered_order_seq] = 1
+)
+
+// Active customers whose first delivered order was before the current period
+Returning Customers =
+[Active Customers] - [New Customers]
+
+// Share of active customers who are returning customers
+Returning Customer Share =
+DIVIDE ( [Returning Customers], [Active Customers] )
+
+
+// ---------------------------------------------------------------------------
+// Repeat purchase and RFM (customer_rfm is a snapshot at 2018-08-30 and is not
+// filtered by dates; it is filtered by customer state and by segment)
+// ---------------------------------------------------------------------------
+
+// Customers with at least one delivered order (the RFM population)
+RFM Customers =
+COUNTROWS ( customer_rfm )
+
+// Customers with two or more delivered orders
+Repeat Customers =
+CALCULATE ( COUNTROWS ( customer_rfm ), customer_rfm[frequency] >= 2 )
+
+// Share of customers who bought more than once
+Repeat Customer Rate =
+DIVIDE ( [Repeat Customers], [RFM Customers] )
+
+// Share of customers who bought exactly once
+Single-Order Customer Rate =
+DIVIDE ( CALCULATE ( COUNTROWS ( customer_rfm ), customer_rfm[frequency] = 1 ), [RFM Customers] )
+
+// Share of the RFM population in the segment(s) in context
+Segment Customer Share =
+DIVIDE (
+    [RFM Customers],
+    CALCULATE ( [RFM Customers], REMOVEFILTERS ( customer_rfm[segment], customer_rfm[segment_order] ) )
+)
+
+// Lifetime spend of customers in context (BRL, delivered orders)
+Customer Revenue =
+SUM ( customer_rfm[monetary] )
+
+// Share of total customer revenue held by the segment(s) in context
+Segment Revenue Share =
+DIVIDE (
+    [Customer Revenue],
+    CALCULATE ( [Customer Revenue], REMOVEFILTERS ( customer_rfm[segment], customer_rfm[segment_order] ) )
+)
+
+// Average days since the last delivered order
+Avg Recency Days =
+AVERAGE ( customer_rfm[recency_days] )
+
+// Average lifetime spend per customer (BRL)
+Avg Customer Spend =
+AVERAGE ( customer_rfm[monetary] )
+
+
+// ---------------------------------------------------------------------------
+// Cohort retention (cohort_retention table, one row per cohort and month offset)
+// ---------------------------------------------------------------------------
+
+// Customers in the cohort(s) in context, counted once per cohort
+Cohort Customers =
+SUMX (
+    VALUES ( cohort_retention[cohort_month] ),
+    CALCULATE ( MAX ( cohort_retention[cohort_customers] ) )
+)
+
+// Customers from the cohort(s) who bought in the month offset(s) in context
+Retained Customers =
+SUM ( cohort_retention[active_customers] )
+
+// Retention: retained customers as a share of cohort size (weighted across cohorts in totals)
+Cohort Retention % =
+DIVIDE ( [Retained Customers], [Cohort Customers] )
+
+// Retention one month after the first order
+Month 1 Retention % =
+CALCULATE ( [Cohort Retention %], cohort_retention[months_since_first] = 1 )
+
+// Retention three months after the first order
+Month 3 Retention % =
+CALCULATE ( [Cohort Retention %], cohort_retention[months_since_first] = 3 )
+
+
+// ---------------------------------------------------------------------------
+// Delivery performance and satisfaction
+// ---------------------------------------------------------------------------
+
+// Delivered orders that arrived after the estimated delivery date
+Late Orders =
+CALCULATE ( COUNTROWS ( fact_orders ), fact_orders[delivered_late] = 1 )
+
+// Share of delivered orders that arrived late
+Late Delivery Rate =
+DIVIDE ( [Late Orders], [Delivered Orders] )
+
+// Average days from purchase to delivery
+Avg Delivery Days =
+CALCULATE ( AVERAGE ( fact_orders[delivery_days] ), fact_orders[is_delivered] = 1 )
+
+// Average promised delivery window in days (purchase to estimated date)
+Avg Estimated Days =
+CALCULATE ( AVERAGE ( fact_orders[estimated_days] ), fact_orders[is_delivered] = 1 )
+
+// Average days past the estimate, late orders only
+Avg Days Late =
+CALCULATE ( AVERAGE ( fact_orders[delay_days] ), fact_orders[delivered_late] = 1 )
+
+// Average review score of delivered orders (latest review per order)
+Avg Review Score =
+CALCULATE ( AVERAGE ( fact_orders[review_score] ), fact_orders[is_delivered] = 1 )
+
+// Average review score of late deliveries
+Avg Review Late =
+CALCULATE ( [Avg Review Score], fact_orders[delivered_late] = 1 )
+
+// Average review score of on-time deliveries
+Avg Review On Time =
+CALCULATE ( [Avg Review Score], fact_orders[delivered_late] = 0 )
+
+// Difference in stars between late and on-time deliveries (negative = late scores lower)
+Review Gap Late vs On Time =
+[Avg Review Late] - [Avg Review On Time]
+
+// Share of reviewed delivered orders rated 1 or 2 stars
+Low Review Rate =
+DIVIDE (
+    CALCULATE (
+        COUNTROWS ( fact_orders ),
+        fact_orders[is_delivered] = 1,
+        fact_orders[review_score] IN { 1, 2 }
+    ),
+    CALCULATE ( COUNT ( fact_orders[review_score] ), fact_orders[is_delivered] = 1 )
+)
+
+
+// ---------------------------------------------------------------------------
+// Labels
+// ---------------------------------------------------------------------------
+
+// Title for the State Detail drill-through page
+Selected State Title =
+"State detail: " & SELECTEDVALUE ( dim_customer[state], "all states" )

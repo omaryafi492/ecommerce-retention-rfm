@@ -1,0 +1,5 @@
+delivery_time_quartile,min_delivery_days,max_delivery_days,reviewed_orders,late_rate_pct,avg_review_score,avg_review_on_time_only
+1,0.53,6.76,23956,0.22,4.42,4.42
+2,6.76,10.21,23956,0.56,4.349,4.354
+3,10.21,15.66,23956,1.21,4.258,4.272
+4,15.66,208.35,23956,24.64,3.597,4.059

@@ -1,0 +1,3 @@
+population,customers,mean_days,p25_days,median_days,p75_days,within_90_days_pct
+All repeat customers,2801,81.2,0.0,29.0,126.0,68.12
+Excluding same-day second orders,1972,115.3,23.0,75.0,177.0,54.72

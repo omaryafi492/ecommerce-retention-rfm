@@ -1,0 +1,14 @@
+check_name,affected,handling
+review_id linked to more than one order,789,"fact_reviews keyed on (review_id, order_id)"
+orders with more than one review,547,latest review used for order-level score
+orders without any review,768,"review_score left NULL, excluded from review averages"
+orders without order items,775,kept with item_count = 0 and order_value = 0
+status delivered but no delivery date,8,"is_delivered = false, excluded from delivery and customer metrics"
+delivery date present but status not delivered,6,is_delivered = false (status is treated as authoritative)
+products without category,610,category set to uncategorized
+categories missing from translation file,2,English names added in dim_product build
+geolocation exact duplicate rows,261831,"removed, one row per zip prefix in dim_geolocation"
+geolocation rows outside Brazil bounding box,42,excluded before computing median coordinates
+customer zip prefixes without geolocation,158,excluded from distance analysis only
+orders without payment record,1,payment fields left NULL
+customers seen in more than one state,39,dim_customer uses the state of the most recent order

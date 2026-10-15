@@ -1,0 +1,2 @@
+orders_placed,unique_customers,first_order_date,last_order_date,delivered_orders,customers_with_delivered_order,gmv,aov,avg_review_score,reviewed_pct,late_rate_pct,avg_delivery_days,repeat_customer_pct
+99441,96096,2016-09-04,2018-10-17,96470,93350,15418394.83,159.83,4.156,99.33,6.77,12.56,3.0
